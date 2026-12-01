@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Pro — Farmácia & Medicações</title>
+  <style>
+ 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #1D0000;
+  --primary-dark: #350B0B;
+  --primary-light: #F5EDED;
+
+  --danger: #B63838;
+  --warning: #B77924;
+  --info: #526B91;
+
+  --dark: #241919;
+  --slate-800: #342727;
+  --slate-700: #514646;
+  --slate-600: #716767;
+  --slate-500: #898080;
+  --slate-400: #A39B96;
+  --slate-200: #E5E1DD;
+  --slate-100: #F4F2EF;
+  --white: #FFFFFF;
+
+  --radius: 7px;
+  --shadow-sm: 0 2px 8px rgba(35, 15, 15, 0.04);
+  --shadow-md: 0 5px 18px rgba(35, 15, 15, 0.07);
+  --shadow-lg: 0 15px 40px rgba(20, 5, 5, 0.18);
+
+  --font: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* CONFIGURAÇÃO GERAL */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background: #F3F2F0;
+  color: var(--slate-700);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* CABEÇALHO INSTITUCIONAL */
+
+.navbar {
+  background: #1D0000;
+  color: var(--white);
+  min-height: 76px;
+  padding: 13px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 12px rgba(20, 0, 0, 0.16);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 3px solid #350B0B;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--white);
+}
+
+.logo-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #350B0B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+}
+
+.nav-brand h1 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.nav-brand span {
+  font-size: 11px;
+  color: #D0C1C1;
+  display: block;
+  margin-top: 3px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-nav {
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 9px 15px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+}
+
+.btn-nav:hover {
+  background: rgba(255,255,255,0.17);
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.container {
+  max-width: 1450px;
+  width: 93%;
+  margin: 30px auto 45px;
+  flex: 1;
+}
+
+/* INDICADORES DE ESTOQUE */
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 7px;
+  padding: 21px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 105px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #350B0B;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.stat-icon {
+  font-size: 23px;
+  width: 48px;
+  height: 48px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon.green {
+  background: #F1E8E8;
+}
+
+.stat-icon.orange {
+  background: #F7F0E7;
+}
+
+.stat-icon.red {
+  background: #F8EAEA;
+}
+
+.stat-icon.blue {
+  background: #EAF0F5;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--slate-500);
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+/* DISTRIBUIÇÃO DAS ÁREAS */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 365px;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CARTÕES */
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 7px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.card-header {
+  min-height: 61px;
+  padding: 15px 21px;
+  border-bottom: 1px solid var(--slate-200);
+  background: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-header h2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2D2020;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.card-body {
+  padding: 22px;
+}
+
+/* PESQUISA */
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+  height: 42px;
+  padding: 10px 14px;
+  border: 1px solid #DDD8D4;
+  border-radius: 5px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #FFFFFF;
+  color: var(--dark);
+  transition: all 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: #A49C96;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #713535;
+  box-shadow: 0 0 0 3px rgba(53, 11, 11, 0.07);
+}
+
+/* BOTÕES */
+
+.btn-sm {
+  padding: 9px 13px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: #1D0000;
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: #451414;
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #F2F0ED;
+  color: #514646;
+  border: 1px solid #E1DCD7;
+}
+
+.btn-secondary:hover {
+  background: #E8E4DF;
+}
+
+.btn-warning {
+  background: #A96D20;
+  color: var(--white);
+}
+
+.btn-warning:hover {
+  background: #895719;
+}
+
+.btn-danger {
+  background: #F8EAEA;
+  color: #A83232;
+  border: 1px solid #EBCBCB;
+}
+
+.btn-danger:hover {
+  background: #F2DADA;
+}
+
+/* FILTROS */
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.chip {
+  padding: 7px 14px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #E2DEDA;
+  transition: all 0.2s ease;
+  background: #F7F6F4;
+  color: #6C6262;
+}
+
+.chip:hover {
+  background: #EFEAE7;
+}
+
+.chip.active {
+  background: #1D0000;
+  color: #FFFFFF;
+  border-color: #1D0000;
+}
+
+/* TABELA DE MEDICAMENTOS */
+
+.med-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.med-table th {
+  background: #F5F3F1;
+  padding: 13px 14px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #726767;
+  border-bottom: 1px solid #E4DFDB;
+  text-align: left;
+}
+
+.med-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #EEEAE6;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.med-table tr:last-child td {
+  border-bottom: none;
+}
+
+.med-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.med-table tbody tr:hover td {
+  background: #FAF8F7;
+}
+
+.med-name {
+  font-weight: 600;
+  color: #332525;
+  font-size: 13px;
+}
+
+.med-cat {
+  font-size: 11px;
+  color: #898080;
+  margin-top: 3px;
+}
+
+/* INDICADORES DE QUANTIDADE */
+
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stock-ok {
+  background: #E9F1EC;
+  color: #42634C;
+}
+
+.stock-low {
+  background: #F7F0E4;
+  color: #936821;
+}
+
+.stock-critical {
+  background: #F8E9E9;
+  color: #A33131;
+}
+
+.stock-empty {
+  background: #EFEEEC;
+  color: #77716D;
+}
+
+.action-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* FORMULÁRIO DE DISPENSAÇÃO */
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #493A3A;
+  margin-bottom: 8px;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 13px;
+  border: 1px solid #DCD6D2;
+  border-radius: 5px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #342727;
+  transition: all 0.2s ease;
+  background: #FFFFFF;
+}
+
+.form-control::placeholder {
+  color: #A69E99;
+}
+
+.form-control:hover {
+  border-color: #B5AAA5;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #713535;
+  box-shadow: 0 0 0 3px rgba(53, 11, 11, 0.07);
+}
+
+select.form-control {
+  cursor: pointer;
+}
+
+/* BOTÃO DE DISPENSAÇÃO */
+
+.btn-full {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  box-shadow: none;
+}
+
+.btn-full.green {
+  background: #1D0000;
+  color: #FFFFFF;
+}
+
+.btn-full.green:hover {
+  background: #451414;
+}
+
+/* RESUMO DA DISPENSAÇÃO */
+
+.resumo-box {
+  background: #F7F3F2;
+  border: 1px solid #E5D7D5;
+  border-left: 3px solid #541B1B;
+  border-radius: 5px;
+  padding: 16px;
+  margin-bottom: 21px;
+  display: none;
+}
+
+.resumo-box.show {
+  display: block;
+}
+
+.resumo-box h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: #481818;
+  margin-bottom: 13px;
+}
+
+.resumo-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  padding: 6px 0;
+}
+
+.resumo-row .label {
+  color: #827777;
+}
+
+.resumo-row .value {
+  font-weight: 600;
+  color: #352727;
+  text-align: right;
+}
+
+.resumo-total {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #E2D7D4;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #451414;
+}
+
+/* HISTÓRICO E PRESCRIÇÕES */
+
+.hist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px 0;
+  border-bottom: 1px solid #EEEAE6;
+}
+
+.hist-item:first-child {
+  padding-top: 2px;
+}
+
+.hist-item:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.hist-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+  background: #F2EAEA;
+  color: #541B1B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.hist-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hist-med {
+  font-weight: 600;
+  color: #352727;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.hist-pac {
+  font-size: 10px;
+  color: #8D8580;
+  margin-top: 4px;
+  line-height: 1.7;
+}
+
+.hist-qty {
+  font-size: 12px;
+  font-weight: 700;
+  color: #713535;
+  white-space: nowrap;
+}
+
+/* MODAL */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 5, 5, 0.58);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  background: #FFFFFF;
+  border-radius: 7px;
+  padding: 30px;
+  width: 90%;
+  max-width: 460px;
+  border: 1px solid #E6E0DC;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #321D1D;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.modal-box p {
+  font-size: 13px !important;
+  color: #615656 !important;
+  line-height: 1.8 !important;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.modal-actions button {
+  flex: 1;
+  min-height: 42px;
+}
+
+/* NOTIFICAÇÕES */
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  padding: 14px 19px;
+  border-radius: 5px;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 200;
+  transform: translateY(120px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  max-width: 380px;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-success {
+  background: #365C46;
+}
+
+.toast-error {
+  background: #A83232;
+}
+
+.toast-warning {
+  background: #94651F;
+}
+
+/* ESTADO VAZIO */
+
+.empty-state {
+  text-align: center;
+  padding: 42px 20px;
+  color: #928984;
+  font-size: 12px;
+}
+
+.empty-icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+/* ALERTA DE ESTOQUE */
+
+.alerta-estoque {
+  background: #F8F1E8;
+  border: 1px solid #E8D7BE;
+  border-left: 4px solid #A97832;
+  border-radius: 5px;
+  padding: 14px 17px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: #785522;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 1.6;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 12px 18px;
+    min-height: 68px;
+  }
+
+  .nav-brand {
+    gap: 9px;
+  }
+
+  .nav-brand h1 {
+    font-size: 13px;
+  }
+
+  .nav-brand span {
+    font-size: 9px;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .btn-nav {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .container {
+    width: 94%;
+    margin: 20px auto 30px;
+  }
+
+  .stats-bar {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px 11px;
+    gap: 10px;
+    min-height: 85px;
+  }
+
+  .stat-icon {
+    width: 37px;
+    height: 37px;
+    font-size: 19px;
+  }
+
+  .stat-value {
+    font-size: 21px;
+  }
+
+  .stat-label {
+    font-size: 9px;
+  }
+
+  .card-header {
+    padding: 13px 14px;
+  }
+
+  .card-header h2 {
+    font-size: 12px;
+  }
+
+  .card-body {
+    padding: 15px;
+  }
+
+  .search-input {
+    min-width: 100%;
+  }
+
+  .modal-box {
+    padding: 22px;
+  }
+
+  .toast {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .stats-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    min-height: 75px;
+  }
+
+  .nav-brand h1 {
+    font-size: 11px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<header class="navbar">
+  <a href="medicacoes.html" class="nav-brand">
+    <div class="logo-icon">💊</div>
+    <div>
+      <h1>Hospital Pro — Farmácia</h1>
+      <span>Controle de Estoque & Dispensação</span>
+    </div>
+  </a>
+  <div class="nav-actions">
+    <a href="index.html" class="btn-nav">🚪 Sair</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ── STATS BAR ── -->
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-card">
+      <div class="stat-icon green">💊</div>
+      <div>
+        <div class="stat-value" id="totalItens">—</div>
+        <div class="stat-label">Tipos de Medicamento</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue">📦</div>
+      <div>
+        <div class="stat-value" id="totalUnidades">—</div>
+        <div class="stat-label">Total em Estoque</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon orange">⚠️</div>
+      <div>
+        <div class="stat-value" id="totalBaixo">—</div>
+        <div class="stat-label">Estoque Baixo (≤10)</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon red">🚫</div>
+      <div>
+        <div class="stat-value" id="totalZerado">—</div>
+        <div class="stat-label">Zerados / Indisponíveis</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ALERTA ESTOQUE BAIXO ── -->
+  <div class="alerta-estoque" id="alertaEstoque" style="display:none">
+    ⚠️ <strong>Atenção:</strong> <span id="alertaTexto"></span>
+  </div>
+
+  <!-- ── MAIN GRID ── -->
+  <div class="main-grid">
+
+    <!-- ──────── COLUNA ESQUERDA: ESTOQUE ──────── -->
+    <div>
+
+      <!-- Card: Lista de Estoque -->
+      <div class="card">
+        <div class="card-header">
+          <h2>📋 Estoque de Medicamentos</h2>
+          <button class="btn-sm btn-secondary" onclick="carregarEstoque()">🔄 Atualizar</button>
+        </div>
+        <div class="card-body">
+
+          <!-- Search & Filter -->
+          <div class="search-bar">
+            <input type="text" class="search-input" id="buscaMed" placeholder="🔍 Buscar medicamento..." oninput="filtrarTabela()">
+          </div>
+
+          <div class="filter-chips" id="filterChips">
+            <span class="chip active" data-cat="todos" onclick="setFiltro('todos', this)">Todos</span>
+          </div>
+
+          <!-- Table -->
+          <div style="overflow-x:auto">
+            <table class="med-table">
+              <thead>
+                <tr>
+                  <th>Medicamento</th>
+                  <th>Categoria</th>
+                  <th>Disponível</th>
+                  <th>Unidade</th>
+                  <th style="text-align:right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaEstoque">
+                <tr><td colspan="5"><div class="empty-state"><div class="empty-icon">⏳</div><p>Carregando estoque...</p></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Card: Histórico de Dispensações -->
+      <div class="card" style="margin-top:24px">
+        <div class="card-header">
+          <h2>📝 Histórico de Dispensações</h2>
+          <button class="btn-sm btn-secondary" onclick="carregarHistorico()">🔄 Atualizar</button>
+        </div>
+        <div class="card-body" id="historicoDispensacoes">
+          <div class="empty-state"><div class="empty-icon">📋</div><p>Nenhuma dispensação registrada.</p></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ──────── COLUNA DIREITA: DISPENSAR ──────── -->
+    <div>
+
+      <!-- Card: Dispensar Medicamento -->
+      <div class="card">
+        <div class="card-header">
+          <h2>💉 Dispensar Medicamento</h2>
+        </div>
+        <div class="card-body">
+
+          <!-- Resumo da Seleção -->
+          <div class="resumo-box" id="resumoBox">
+            <h4>📌 Resumo da Dispensação</h4>
+            <div class="resumo-row">
+              <span class="label">Medicamento:</span>
+              <span class="value" id="resumoMed">—</span>
+            </div>
+            <div class="resumo-row">
+              <span class="label">Estoque Disponível:</span>
+              <span class="value" id="resumoEstoque">—</span>
+            </div>
+            <div class="resumo-row">
+              <span class="label">Paciente:</span>
+              <span class="value" id="resumoPaciente">—</span>
+            </div>
+            <div class="resumo-total">
+              <span>Qtd. a Dispensar:</span>
+              <span id="resumoQtd">—</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="selMedicamento">💊 Selecionar Medicamento</label>
+            <select id="selMedicamento" class="form-control" onchange="atualizarResumo()">
+              <option value="">-- Selecione o medicamento --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="selPaciente">👤 Paciente</label>
+            <input type="text" id="selPaciente" class="form-control" placeholder="Nome do paciente" oninput="atualizarResumo()">
+          </div>
+
+          <div class="form-group">
+            <label for="selQuantidade">📦 Quantidade a Dispensar</label>
+            <input type="number" id="selQuantidade" class="form-control" value="1" min="1" oninput="atualizarResumo()">
+          </div>
+
+          <div class="form-group">
+            <label for="selResponsavel">👨‍⚕️ Responsável pela Dispensação</label>
+            <input type="text" id="selResponsavel" class="form-control" placeholder="Nome do farmacêutico/responsável">
+          </div>
+
+          <button class="btn-full green" onclick="dispensar()">
+            ✅ Confirmar Dispensação
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Card: Prescrições do Médico (consultas com medicação) -->
+      <div class="card" style="margin-top:24px">
+        <div class="card-header">
+          <h2>🩺 Prescrições Médicas</h2>
+          <button class="btn-sm btn-secondary" onclick="carregarPrescricoes()">🔄 Atualizar</button>
+        </div>
+        <div class="card-body" id="listaPrescricoes">
+          <div class="empty-state"><div class="empty-icon">📄</div><p>Nenhuma prescrição encontrada.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ── MODAL: Confirmar Dispensação ── -->
+<div class="modal-overlay" id="modalConfirmar">
+  <div class="modal-box">
+    <div class="modal-title">⚠️ Confirmar Dispensação</div>
+    <p id="modalTexto" style="font-size:15px; color:var(--slate-700); line-height:1.6"></p>
+    <div class="modal-actions">
+      <button class="btn-sm btn-secondary" style="padding:12px" onclick="fecharModal()">❌ Cancelar</button>
+      <button class="btn-sm btn-primary" style="padding:12px; flex:2" onclick="confirmarDispensacao()">✅ Confirmar Dispensação</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div id="toast" class="toast"></div>
+
+<script>
+// ─────────────────────────────────────────
+//  ESTADO GLOBAL
+// ─────────────────────────────────────────
+let estoqueGlobal = [];
+let filtroAtivo   = "todos";
+let dadosPendentes = null; // dados aguardando confirmação
+
+// ─────────────────────────────────────────
+//  TOAST
+// ─────────────────────────────────────────
+function showToast(msg, tipo = "success") {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = `toast toast-${tipo} show`;
+  setTimeout(() => { t.className = "toast"; }, 4000);
+}
+
+// ─────────────────────────────────────────
+//  CARREGAR ESTOQUE
+// ─────────────────────────────────────────
+function carregarEstoque() {
+  fetch("/estoque")
+    .then(r => r.json())
+    .then(data => {
+      estoqueGlobal = data;
+      atualizarStats(data);
+      renderizarFiltros(data);
+      renderizarTabela(data);
+      preencherSelectDispensacao(data);
+      verificarAlertaEstoque(data);
+    })
+    .catch(() => showToast("❌ Erro ao carregar estoque.", "error"));
+}
+
+// ─────────────────────────────────────────
+//  ESTATÍSTICAS
+// ─────────────────────────────────────────
+function atualizarStats(data) {
+  document.getElementById("totalItens").textContent = data.length;
+  document.getElementById("totalUnidades").textContent = data.reduce((s, m) => s + m.quantidade, 0);
+  document.getElementById("totalBaixo").textContent = data.filter(m => m.quantidade > 0 && m.quantidade <= 10).length;
+  document.getElementById("totalZerado").textContent = data.filter(m => m.quantidade === 0).length;
+}
+
+// ─────────────────────────────────────────
+//  ALERTA ESTOQUE BAIXO
+// ─────────────────────────────────────────
+function verificarAlertaEstoque(data) {
+  const baixos = data.filter(m => m.quantidade > 0 && m.quantidade <= 10);
+  const zerados = data.filter(m => m.quantidade === 0);
+  const alertaEl = document.getElementById("alertaEstoque");
+  const textoEl  = document.getElementById("alertaTexto");
+
+  const msgs = [];
+  if (zerados.length > 0) msgs.push(`${zerados.length} medicamento(s) zerado(s)`);
+  if (baixos.length > 0)  msgs.push(`${baixos.length} com estoque baixo`);
+
+  if (msgs.length > 0) {
+    textoEl.textContent = msgs.join(" e ") + ". Verifique o administrador para reposição.";
+    alertaEl.style.display = "flex";
+  } else {
+    alertaEl.style.display = "none";
+  }
+}
+
+// ─────────────────────────────────────────
+//  FILTROS POR CATEGORIA
+// ─────────────────────────────────────────
+function renderizarFiltros(data) {
+  const categorias = [...new Set(data.map(m => m.categoria).filter(Boolean))];
+  const container  = document.getElementById("filterChips");
+  container.innerHTML = `<span class="chip ${filtroAtivo === 'todos' ? 'active' : ''}" data-cat="todos" onclick="setFiltro('todos', this)">Todos</span>`;
+  categorias.forEach(cat => {
+    container.innerHTML += `<span class="chip ${filtroAtivo === cat ? 'active' : ''}" data-cat="${cat}" onclick="setFiltro('${cat}', this)">${cat}</span>`;
+  });
+}
+
+function setFiltro(cat, el) {
+  filtroAtivo = cat;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  filtrarTabela();
+}
+
+function filtrarTabela() {
+  const busca = document.getElementById("buscaMed").value.toLowerCase();
+  let dados = estoqueGlobal.filter(m => {
+    const matchCat  = filtroAtivo === "todos" || m.categoria === filtroAtivo;
+    const matchBusc = m.nome.toLowerCase().includes(busca) || (m.categoria || "").toLowerCase().includes(busca);
+    return matchCat && matchBusc;
+  });
+  renderizarTabela(dados);
+}
+
+// ─────────────────────────────────────────
+//  RENDERIZAR TABELA
+// ─────────────────────────────────────────
+function getStockClass(qtd) {
+  if (qtd === 0)    return "stock-empty";
+  if (qtd <= 5)     return "stock-critical";
+  if (qtd <= 10)    return "stock-low";
+  return "stock-ok";
+}
+
+function getStockIcon(qtd) {
+  if (qtd === 0)  return "🚫";
+  if (qtd <= 5)   return "🔴";
+  if (qtd <= 10)  return "🟡";
+  return "🟢";
+}
+
+function renderizarTabela(data) {
+  const tbody = document.getElementById("tabelaEstoque");
+
+  if (!data || data.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5">
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <p>Nenhum medicamento encontrado.</p>
+      </div>
+    </td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = data.map(m => `
+    <tr>
+      <td>
+        <div class="med-name">${m.nome}</div>
+      </td>
+      <td><div class="med-cat">${m.categoria || "—"}</div></td>
+      <td>
+        <span class="stock-badge ${getStockClass(m.quantidade)}">
+          ${getStockIcon(m.quantidade)} ${m.quantidade}
+        </span>
+      </td>
+      <td style="color:var(--slate-500); font-size:13px">${m.unidade || "—"}</td>
+      <td>
+        <div class="action-row" style="justify-content:flex-end">
+          <button class="btn-sm btn-primary" onclick="selecionarParaDispensar(${m.id})" ${m.quantidade === 0 ? 'disabled style="opacity:0.4;cursor:not-allowed"' : ''}>
+            💉 Dispensar
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+}
+
+// ─────────────────────────────────────────
+//  SELECT DE DISPENSAÇÃO
+// ─────────────────────────────────────────
+function preencherSelectDispensacao(data) {
+  const sel = document.getElementById("selMedicamento");
+  const valorAtual = sel.value;
+  sel.innerHTML = `<option value="">-- Selecione o medicamento --</option>`;
+  data.forEach(m => {
+    const opt = document.createElement("option");
+    opt.value = m.id;
+    opt.textContent = `${m.nome} (${m.quantidade} ${m.unidade})`;
+    opt.disabled = m.quantidade === 0;
+    sel.appendChild(opt);
+  });
+  if (valorAtual) sel.value = valorAtual;
+  atualizarResumo();
+}
+
+// Clicar em "Dispensar" na tabela preenche o select do painel lateral
+function selecionarParaDispensar(id) {
+  const sel = document.getElementById("selMedicamento");
+  sel.value = id;
+  atualizarResumo();
+  document.getElementById("selMedicamento").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// ─────────────────────────────────────────
+//  RESUMO DINÂMICO
+// ─────────────────────────────────────────
+function atualizarResumo() {
+  const id  = document.getElementById("selMedicamento").value;
+  const pac = document.getElementById("selPaciente").value.trim();
+  const qtd = parseInt(document.getElementById("selQuantidade").value) || 1;
+
+  const med = estoqueGlobal.find(m => m.id == id);
+
+  if (!med) {
+    document.getElementById("resumoBox").classList.remove("show");
+    return;
+  }
+
+  document.getElementById("resumoBox").classList.add("show");
+  document.getElementById("resumoMed").textContent = med.nome;
+  document.getElementById("resumoEstoque").textContent = `${med.quantidade} ${med.unidade}`;
+  document.getElementById("resumoPaciente").textContent = pac || "—";
+  document.getElementById("resumoQtd").textContent = `${qtd} ${med.unidade}`;
+}
+
+// ─────────────────────────────────────────
+//  DISPENSAR — ABRIR MODAL DE CONFIRMAÇÃO
+// ─────────────────────────────────────────
+function dispensar() {
+  const id   = document.getElementById("selMedicamento").value;
+  const pac  = document.getElementById("selPaciente").value.trim();
+  const qtd  = parseInt(document.getElementById("selQuantidade").value) || 1;
+  const resp = document.getElementById("selResponsavel").value.trim();
+
+  if (!id)  { showToast("⚠️ Selecione um medicamento.", "warning"); return; }
+  if (!pac) { showToast("⚠️ Informe o nome do paciente.", "warning"); return; }
+  if (qtd <= 0) { showToast("⚠️ Quantidade inválida.", "warning"); return; }
+
+  const med = estoqueGlobal.find(m => m.id == id);
+  if (!med) return;
+
+  if (qtd > med.quantidade) {
+    showToast(`❌ Estoque insuficiente! Disponível: ${med.quantidade} ${med.unidade}.`, "error");
+    return;
+  }
+
+  dadosPendentes = { medicamentoId: id, paciente: pac, quantidadeDispensada: qtd, responsavel: resp || "Farmácia" };
+
+  document.getElementById("modalTexto").innerHTML = `
+    Confirma a dispensação de <strong>${qtd} ${med.unidade}</strong> de
+    <strong>${med.nome}</strong> para o paciente
+    <strong>${pac}</strong>?<br><br>
+    <span style="color:var(--slate-400); font-size:13px">
+      Estoque atual: ${med.quantidade} → Após: ${med.quantidade - qtd}
+    </span>
+  `;
+  document.getElementById("modalConfirmar").classList.add("open");
+}
+
+function fecharModal() {
+  document.getElementById("modalConfirmar").classList.remove("open");
+  dadosPendentes = null;
+}
+
+// ─────────────────────────────────────────
+//  CONFIRMAR DISPENSAÇÃO (API)
+// ─────────────────────────────────────────
+function confirmarDispensacao() {
+  if (!dadosPendentes) return;
+
+  fecharModal();
+
+  fetch("/dispensar", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dadosPendentes)
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.erro) {
+      showToast("❌ " + data.erro, "error");
+      return;
+    }
+    showToast(`✅ Dispensação realizada! Estoque restante: ${data.estoqueAtual}`, "success");
+
+    // Limpar form
+    document.getElementById("selPaciente").value = "";
+    document.getElementById("selQuantidade").value = "1";
+    document.getElementById("resumoBox").classList.remove("show");
+
+    // Recarregar dados
+    carregarEstoque();
+    carregarHistorico();
+  })
+  .catch(() => showToast("❌ Erro ao registrar dispensação.", "error"));
+}
+
+// ─────────────────────────────────────────
+//  CARREGAR HISTÓRICO
+// ─────────────────────────────────────────
+function carregarHistorico() {
+  fetch("/dispensacoes")
+    .then(r => r.json())
+    .then(data => {
+      const div = document.getElementById("historicoDispensacoes");
+
+      if (!data || data.length === 0) {
+        div.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><p>Nenhuma dispensação registrada.</p></div>`;
+        return;
+      }
+
+      div.innerHTML = data.slice(0, 20).map(d => `
+        <div class="hist-item">
+          <div class="hist-icon">💊</div>
+          <div class="hist-info">
+            <div class="hist-med">${d.medicamentoNome}</div>
+            <div class="hist-pac">👤 ${d.paciente} • 🕐 ${d.dataHora} • 👨‍⚕️ ${d.responsavel}</div>
+          </div>
+          <div class="hist-qty">-${d.quantidadeDispensada} ${d.unidade}</div>
+        </div>
+      `).join("");
+    })
+    .catch(() => {});
+}
+
+// ─────────────────────────────────────────
+//  CARREGAR PRESCRIÇÕES MÉDICAS
+// ─────────────────────────────────────────
+function carregarPrescricoes() {
+  fetch("/medicacoes")
+    .then(r => r.json())
+    .then(data => {
+      const div = document.getElementById("listaPrescricoes");
+
+      if (!data || data.length === 0) {
+        div.innerHTML = `<div class="empty-state"><div class="empty-icon">📄</div><p>Nenhuma prescrição encontrada.</p></div>`;
+        return;
+      }
+
+      // Mostra as prescrições mais recentes primeiro
+      const recentes = [...data].reverse().slice(0, 10);
+
+      div.innerHTML = recentes.map(c => `
+        <div class="hist-item">
+          <div class="hist-icon" style="background:#dbeafe; color:#2563eb">🩺</div>
+          <div class="hist-info">
+            <div class="hist-med">${c.paciente}</div>
+            <div class="hist-pac">💊 ${c.medicacao} • ${c.diagnostico || "Diagnóstico não informado"}</div>
+          </div>
+        </div>
+      `).join("");
+    })
+    .catch(() => {});
+}
+
+// ─────────────────────────────────────────
+//  FECHAR MODAL AO CLICAR FORA
+// ─────────────────────────────────────────
+document.getElementById("modalConfirmar").addEventListener("click", function(e) {
+  if (e.target === this) fecharModal();
+});
+
+// ─────────────────────────────────────────
+//  INICIALIZAÇÃO
+// ─────────────────────────────────────────
+carregarEstoque();
+carregarHistorico();
+carregarPrescricoes();
+
+// Atualiza automaticamente a cada 30 segundos
+setInterval(() => {
+  carregarEstoque();
+  carregarHistorico();
+  carregarPrescricoes();
+}, 30000);
+</script>
+
+</body>
+</html>

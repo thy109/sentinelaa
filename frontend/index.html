@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Pro - Login</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+  
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F1F0ED;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  color: #292929;
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.login-card {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  grid-template-rows: auto 1fr auto;
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #E5E2DE;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.10);
+  padding: 0;
+}
+
+/* IDENTIDADE INSTITUCIONAL */
+
+.login-header {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  margin: 0;
+  padding: 55px 45px;
+  background: linear-gradient(155deg, #350B0B 0%, #1D0000 65%, #120000 100%);
+  color: #FFFFFF;
+  position: relative;
+}
+
+.login-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #6B2929;
+}
+
+/* LOGO HOSPITAL PRO */
+
+.login-header div {
+  width: 82px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 30px;
+  background: #FFFFFF;
+  border: 3px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  font-size: 0 !important;
+  position: relative;
+}
+
+.login-header div::before {
+  content: "+";
+  font-family: Arial, sans-serif;
+  font-size: 65px;
+  font-weight: 400;
+  line-height: 1;
+  color: #350B0B;
+}
+
+.login-header h2 {
+  margin: 0 0 14px;
+  color: #FFFFFF;
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.login-header p {
+  max-width: 290px;
+  color: #D9CECE;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* FORMULÁRIO */
+
+.login-card form {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 65px 60px 20px;
+}
+
+.login-card form::before {
+  content: "PORTAL DE ACESSO";
+  display: block;
+  color: #350B0B;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.login-card form::after {
+  content: "Entre com suas credenciais para acessar o sistema hospitalar.";
+  display: block;
+  color: #777777;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+/* CAMPOS */
+
+.form-group {
+  margin-bottom: 23px;
+}
+
+.form-group label {
+  display: block;
+  color: #302525;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.form-group input {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  background: #FFFFFF;
+  border: 1px solid #D8D5D1;
+  border-radius: 5px;
+  color: #292929;
+  font-family: inherit;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #AAA6A1;
+}
+
+.form-group input:hover {
+  border-color: #A69B98;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #6B2929;
+  box-shadow: 0 0 0 3px rgba(53, 11, 11, 0.08);
+}
+
+/* BOTÃO */
+
+.btn-submit {
+  width: 100%;
+  height: 49px;
+  margin-top: 10px;
+  background: #1D0000;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+  background: #451414;
+  box-shadow: 0 5px 14px rgba(29, 0, 0, 0.15);
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* MENSAGEM DE ERRO */
+
+.error-msg {
+  display: none;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  margin: 0 60px;
+  padding: 13px 15px;
+  background: #F9EEEE;
+  border: 1px solid #E8CACA;
+  border-left: 4px solid #A33A3A;
+  border-radius: 4px;
+  color: #8D2929;
+  font-size: 12px;
+  text-align: left;
+}
+
+/* ACESSOS SECUNDÁRIOS */
+
+.quick-links {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 0 60px 45px;
+  padding-top: 22px;
+  border-top: 1px solid #E9E6E2;
+  text-align: left;
+  font-size: 12px;
+}
+
+.quick-links span {
+  display: block;
+  color: #777777 !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px !important;
+  text-transform: uppercase;
+}
+
+.quick-links a {
+  color: #542020;
+  text-decoration: none;
+  font-weight: 600;
+  margin-right: 15px;
+  transition: color 0.2s ease;
+}
+
+.quick-links a:hover {
+  color: #9A4444;
+  text-decoration: underline;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+  body {
+    padding: 20px;
+  }
+
+  .login-card {
+    max-width: 520px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .login-header {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 35px;
+  }
+
+  .login-header div {
+    margin-bottom: 20px;
+  }
+
+  .login-header h2 {
+    font-size: 26px;
+  }
+
+  .login-card form {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 35px 30px 20px;
+  }
+
+  .login-card form::after {
+    margin-bottom: 30px;
+  }
+
+  .error-msg {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0 30px 20px;
+  }
+
+  .quick-links {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 0 30px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .login-header {
+    padding: 28px;
+  }
+
+  .login-card form {
+    padding: 30px 23px 20px;
+  }
+
+  .error-msg {
+    margin: 0 23px 20px;
+  }
+
+  .quick-links {
+    margin: 0 23px 25px;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="login-card">
+  <div class="login-header">
+    <div style="font-size: 40px;">🏥</div>
+    <h2>Hospital Pro</h2>
+    <p>Acesse com suas credenciais do setor</p>
+  </div>
+
+  <div id="msgErro" class="error-msg"></div>
+
+  <form onsubmit="login(event)">
+    <div class="form-group">
+      <label for="usuario">Usuário / Login</label>
+      <input id="usuario" placeholder="Ex: admin, medico, triagem..." required autofocus>
+    </div>
+
+    <div class="form-group">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" placeholder="Sua senha de acesso" required>
+    </div>
+
+    <button type="submit" class="btn-submit" id="btnEntrar">Entrar no Sistema</button>
+  </form>
+
+  <div class="quick-links">
+    <span style="color:#94a3b8; display:block; margin-bottom: 6px;">Acesso Rápido de Gestão:</span>
+    <a href="admin.html">Painel Admin</a> •
+    <a href="tv.html" target="_blank">Painel TV</a>
+  </div>
+</div>
+
+<script>
+function login(e) {
+  if (e) e.preventDefault();
+  const erroDiv = document.getElementById("msgErro");
+  const btn = document.getElementById("btnEntrar");
+  erroDiv.style.display = "none";
+  btn.disabled = true;
+  btn.innerText = "Verificando...";
+
+  fetch("/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      usuario: document.getElementById("usuario").value.trim(),
+      senha: document.getElementById("senha").value
+    })
+  })
+  .then(async r => {
+    const data = await r.json();
+    if (!r.ok || data.erro) {
+      throw new Error(data.erro || "Credenciais inválidas");
+    }
+    return data;
+  })
+  .then(data => {
+    // Salva sessão local para identificação
+    localStorage.setItem("hospital_user", JSON.stringify(data));
+
+    const rotas = {
+      admin: "admin.html",
+      atendimento: "atendimento.html",
+      triagem: "triagem.html",
+      medico: "medico.html",
+      medicacoes: "medicacoes.html",
+      almoxarifado: "almoxarifado.html",
+      tv: "tv.html"
+    };
+
+    if (rotas[data.tipo]) {
+      location.href = rotas[data.tipo];
+    } else {
+      location.href = data.tipo + ".html";
+    }
+  })
+  .catch(err => {
+    erroDiv.innerText = err.message || "Usuário ou senha inválidos!";
+    erroDiv.style.display = "block";
+  })
+  .finally(() => {
+    btn.disabled = false;
+    btn.innerText = "Entrar no Sistema";
+  });
+}
+
+// Atalho secreto: Ctrl + Alt + A redireciona para admin2.html
+window.addEventListener("keydown", function(e) {
+  if (e.ctrlKey && e.altKey && (e.key === "a" || e.key === "A")) {
+    e.preventDefault();
+    window.location.href = "admin2.html";
+  }
+});
+</script>
+</body>
+</html>
